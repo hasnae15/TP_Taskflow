@@ -1,0 +1,9 @@
+<article class="carte">
+  <h3>{{ produit().nom }}</h3>
+  <p class="description">{{ produit().description }}</p>
+
+  <div class="bas">
+    <span class="prix">{{ produit().prix | currency:'EUR' }}</span>
+    <button (click)="ajouter()">Ajouter</button>
+  </div>
+</article>

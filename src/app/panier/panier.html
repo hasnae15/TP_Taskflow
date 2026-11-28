@@ -1,0 +1,26 @@
+<div class="panier">
+  <button class="bouton" (click)="basculer()">
+    Panier ({{ panierService.nombreArticles() }}) -
+    {{ panierService.total() | currency:'EUR' }}
+  </button>
+
+  @if (ouvert()) {
+    <div class="contenu">
+      @if (panierService.panier().length === 0) {
+        <p>Votre panier est vide</p>
+      } @else {
+        @for (ligne of panierService.panier(); track ligne.produit.id) {
+          <div class="ligne">
+            <span>{{ ligne.produit.nom }} x{{ ligne.quantite }}</span>
+            <span>{{ ligne.produit.prix * ligne.quantite | currency:'EUR' }}</span>
+            <button (click)="panierService.retirer(ligne.produit.id)">X</button>
+          </div>
+        }
+
+        <button class="vider" (click)="panierService.vider()">
+          Vider le panier
+        </button>
+      }
+    </div>
+  }
+</div>

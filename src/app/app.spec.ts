@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { TaskService } from './services/task.service';
 
 describe('App', () => {
 
@@ -15,32 +14,23 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render TaskFlow title', () => {
+  it('should render the title in the header', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('TaskFlow');
+    expect(compiled.querySelector('app-header h1')?.textContent).toContain('TaskFlow');
   });
 
-  it('should rename the title (signal)', () => {
+  it('should be split into header, body (aside + catalogue) and footer components', () => {
     const fixture = TestBed.createComponent(App);
-    const component = fixture.componentInstance;
+    fixture.detectChanges();
 
-    component.rename();
-
-    expect(component.title()).toBe('Mes tâches');
-  });
-
-  it('should disable delete when there are no tasks', () => {
-    const fixture = TestBed.createComponent(App);
-    const service = TestBed.inject(TaskService);
-
-    expect(fixture.componentInstance.canDelete()).toBe(true);
-
-    service.clear();
-
-    expect(fixture.componentInstance.canDelete()).toBe(false);
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-header app-panier')).toBeTruthy();
+    expect(compiled.querySelector('app-body app-aside aside')?.children.length).toBe(0);
+    expect(compiled.querySelector('app-body main app-catalogue')).toBeTruthy();
+    expect(compiled.querySelector('app-footer footer')).toBeTruthy();
   });
 
 });

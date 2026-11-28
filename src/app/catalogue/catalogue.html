@@ -1,0 +1,7 @@
+<h2>Catalogue</h2>
+
+<div class="liste">
+  @for (p of produits(); track p.id) {
+    <app-produit [produit]="p" />
+  }
+</div>

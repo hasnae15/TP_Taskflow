@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #1e293b;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
