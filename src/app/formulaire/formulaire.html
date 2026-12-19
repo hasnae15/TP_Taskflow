@@ -1,0 +1,28 @@
+<form (ngSubmit)="envoyer()">
+
+ 
+  <div>
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      [value]="email()"
+      (input)="onEmailInput($event)"
+    />
+    <p>Valeur (signal) : {{ email() }}</p>
+  </div>
+
+ 
+  <div>
+    <label for="nom">Nom</label>
+    <input
+      id="nom"
+      name="nom"
+      type="text"
+      [(ngModel)]="nom"
+    />
+    <p>Valeur (model) : {{ nom() }}</p>
+  </div>
+
+  <button type="submit">Envoyer</button>
+</form>
